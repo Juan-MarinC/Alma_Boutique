@@ -22,8 +22,8 @@ export class CorreoResend implements Correo {
     const llave = process.env.RESEND_API_KEY;
     const remitente = process.env.CORREO_REMITENTE;
     if (!llave || !remitente) {
-      // Solo en desarrollo: muestra los enlaces del correo para poder probar la confirmación y la recuperación sin Resend.
-      const enlaces = process.env.NODE_ENV === 'production' ? [] : [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      // Solo con NODE_ENV=development: muestra los enlaces (llevan tokens) para probar la confirmación y la recuperación sin Resend.
+      const enlaces = process.env.NODE_ENV === 'development' ? [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]) : [];
       this.log.warn(`Correo no enviado (configura RESEND_API_KEY y CORREO_REMITENTE): "${asunto}"${enlaces.length ? ` -> ${enlaces.join(' ')}` : ''}`);
       return;
     }

@@ -17,7 +17,8 @@ async function bootstrap() {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
-    if (process.env.NODE_ENV === 'production') res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
+    // Producción salvo NODE_ENV=development explícito: `node dist/main` sin variables también queda protegido.
+    if (process.env.NODE_ENV !== 'development') res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
     next();
   });
   app.setGlobalPrefix('api');
