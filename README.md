@@ -22,7 +22,7 @@ docker compose up -d          # crea PostgreSQL con el esquema y los productos d
 
 Sin Docker (PostgreSQL 18 instalado en Windows), la base de desarrollo vive en `.pgdata/` y se arranca así:
 ```bash
-"C:/Program Files/PostgreSQL/18/bin/pg_ctl" -D .pgdata -o "-p 5434" -l .pgdata/postgres.log start
+"C:/Program Files/PostgreSQL/18/bin/pg_ctl" -D .pgdata -o "-p 5435" -l .pgdata/postgres.log start
 ```
 
 ### 2. Backend (http://localhost:4000/api/productos)

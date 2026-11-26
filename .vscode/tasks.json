@@ -7,7 +7,7 @@
   "tasks": [
     {
       "label": "Base de datos",
-      "detail": "PostgreSQL 18 local en .pgdata (puerto 5434)",
+      "detail": "PostgreSQL 18 local en .pgdata (puerto 5435)",
       "type": "shell",
       "command": ".vscode\\iniciar-bd.cmd",
       "options": { "cwd": "${workspaceFolder}" },
