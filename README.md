@@ -57,7 +57,7 @@ Para generar ADMIN_TOKEN: `node -e "console.log(require('crypto').randomBytes(32
 ### Datos personales
 - Llaves y correos de la tienda viven solo en archivos `.env`, que Git ignora.
 - Los datos de las clientas no viajan en URLs, no aparecen en los registros del servidor y la página pública del pedido no los muestra; solo el panel los ve.
-- El checkout pide autorización de tratamiento de datos (Ley 1581 de 2012) y guarda la fecha. Completa los datos del responsable en `/privacidad` antes de lanzar.
+- El checkout pide autorización de tratamiento de datos (Ley 1581 de 2012) y guarda la fecha. Completa los datos del responsable en `/privacidad` y `/terminos` antes de lanzar, y que un abogado revise ambas.
 
 ## Dónde cambiar cosas
 - Nombre, eslogan y costos de envío: `frontend/src/lib/config.ts`
@@ -67,6 +67,7 @@ Para generar ADMIN_TOKEN: `node -e "console.log(require('crypto').randomBytes(32
 - Tablas de la base de datos: `backend/db/schema.sql`
 - Costo de envío: `TARIFAS_ENVIO` en `backend/src/pedidos/domain/pedido.ts` (y el mismo valor en `frontend/src/lib/config.ts`)
 - Política de datos: `frontend/src/app/(tienda)/privacidad/page.tsx`
+- Términos, cambios, retracto y reversión del pago (Ley 1480 de 2011): `frontend/src/app/(tienda)/terminos/page.tsx`
 
 ## Estructura del backend (hexagonal)
 ```

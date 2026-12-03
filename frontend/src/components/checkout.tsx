@@ -125,6 +125,11 @@ export function Checkout({ cuenta = null, direcciones = [] }: { cuenta?: DatosCu
           <Lock className="size-4" /> {enviando ? "Preparando el pago…" : "Pagar con Wompi"}
         </button>
         <p className="mt-3 text-center text-xs text-cacao/85">PSE, Nequi, tarjetas y Bancolombia. El total final se confirma en el pago.</p>
+        <p className="mt-2 text-center text-xs text-cacao/85">
+          Al pagar aceptas los{" "}
+          <Link href="/terminos" target="_blank" className="underline underline-offset-2">términos y condiciones</Link>, incluidos cambios y
+          derecho de retracto.
+        </p>
       </aside>
     </form>
   );

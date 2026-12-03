@@ -24,13 +24,18 @@ export function Footer() {
           <p className="mb-4 text-xs tracking-[0.25em] text-crema uppercase">Ayuda</p>
           <ul className="space-y-2 text-sm">
             <li>Envíos de 2 a 5 días hábiles</li>
-            <li>Cambios hasta 30 días después</li>
+            <li>
+              <Link href="/terminos#cambios" className="underline underline-offset-4 hover:text-crema">Cambios hasta 30 días después</Link>
+            </li>
             <li>PSE, Nequi, tarjetas y Bancolombia</li>
             {tienda.whatsapp && (
               <li>
                 <a href={`https://wa.me/${tienda.whatsapp}`} className="underline underline-offset-4 hover:text-crema">Escríbenos por WhatsApp</a>
               </li>
             )}
+            <li>
+              <Link href="/terminos" className="underline underline-offset-4 hover:text-crema">Términos y condiciones</Link>
+            </li>
             <li>
               <Link href="/privacidad" className="underline underline-offset-4 hover:text-crema">Tratamiento de datos personales</Link>
             </li>
